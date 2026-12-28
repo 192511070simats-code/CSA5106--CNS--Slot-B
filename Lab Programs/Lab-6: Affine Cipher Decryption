@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+int main() {
+    char text[100];
+    int i, c;
+
+    printf("Enter ciphertext: ");
+    fgets(text, sizeof(text), stdin);
+
+    printf("Decrypted text: ");
+
+    for(i = 0; text[i] != '\0'; i++) {
+        if(text[i] >= 'A' && text[i] <= 'Z') {
+            c = (text[i] - 'A' - 8 + 26) % 26;
+            printf("%c", (c * 21) % 26 + 'A');
+        }
+        else
+            printf("%c", text[i]);
+    }
+
+    return 0;
+}
